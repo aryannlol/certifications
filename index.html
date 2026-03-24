@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRMIST Certifications</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+    --primary-color: #3b82f6;
+    --primary-hover: #2563eb;
+    
+    --badge-free-bg: #dcfce7;
+    --badge-free-text: #166534;
+    --badge-college-bg: #e0f2fe;
+    --badge-college-text: #075985;
+    --badge-discount-bg: #fef3c7;
+    --badge-discount-text: #92400e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.5;
+    padding: 2rem;
+  }
+
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+  }
+
+  .filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .filter-btn {
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+  }
+
+  .filter-btn.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+  }
+
+  .legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    background: var(--bg-main);
+    padding: 12px 16px;
+    border-radius: 8px;
+  }
+
+  .legend-item { display: flex; align-items: center; gap: 8px; }
+  
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .dot-free { background: var(--badge-free-text); }
+  .dot-college { background: var(--badge-college-text); }
+  .dot-discount { background: var(--badge-discount-text); }
+
+  .count {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+  }
+
+  .table-container {
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    text-align: left;
+  }
+
+  thead th {
+    background-color: #f8fafc;
+    padding: 12px 16px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.15s ease;
+  }
+
+  tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  tbody tr:hover { background-color: #f1f5f9; }
+  tbody tr.hidden { display: none; }
+
+  td {
+    padding: 16px;
+    vertical-align: top;
+  }
+
+  td.name {
+    font-weight: 600;
+    color: var(--text-primary);
+    max-width: 250px;
+  }
+
+  td.body {
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  td.price {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  td.offer {
+    color: var(--text-secondary);
+    max-width: 250px;
+    line-height: 1.5;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    margin: 4px 4px 0 0;
+    border: 1px solid transparent;
+  }
+
+  .badge-free { background: var(--badge-free-bg); color: var(--badge-free-text); border-color: #bbf7d0; }
+  .badge-college { background: var(--badge-college-bg); color: var(--badge-college-text); border-color: #bae6fd; }
+  .badge-discount { background: var(--badge-discount-bg); color: var(--badge-discount-text); border-color: #fde68a; }
+
+  @media (max-width: 768px) {
+    body {
+      padding: 1rem 0.5rem;
+    }
+    .wrap {
+      padding: 1.25rem 1rem;
+      border-radius: 8px;
+    }
+    h1 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .filters {
+      gap: 8px;
+      margin-bottom: 1.25rem;
+    }
+    .filter-btn {
+      padding: 6px 14px;
+      font-size: 0.8rem;
+    }
+    td, th {
+      padding: 12px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>SRMIST 3-Credit Certifications (No SAP)</h1>
+<div class="filters">
+  <button class="filter-btn active" onclick="filter('all',this)">All (no SAP)</button>
+  <button class="filter-btn" onclick="filter('free',this)">Completely free</button>
+  <button class="filter-btn" onclick="filter('college',this)">College discount</button>
+  <button class="filter-btn" onclick="filter('cheap',this)">Under ₹10,000</button>
+</div>
+<div class="legend">
+  <span class="legend-item"><span class="dot dot-free"></span>Free for students</span>
+  <span class="legend-item"><span class="dot dot-college"></span>College offers discount</span>
+  <span class="legend-item"><span class="dot dot-discount"></span>Certifying body discount available</span>
+</div>
+<div class="count" id="count"></div>
+<div class="table-container">
+<table id="tbl">
+<thead>
+  <tr>
+    <th>#</th>
+    <th>Certification</th>
+    <th>Body</th>
+    <th>Track</th>
+    <th>Full price (INR ~)</th>
+    <th>Actual cost / offer</th>
+  </tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+</div>
+<script>
+const R = 93.7;
+const data = [
+  {id:3,name:"IBM Certified Mobile App Developer",body:"IBM",track:"App Dev",usd:100,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:4,name:"Certified Full Stack Developer (CFSD)",body:"GSDC",track:"App Dev",usd:300,inr:null,cat:"none",offer:"Free prep after registration",tags:[]},
+  {id:5,name:"Oracle Certified Professional: Java SE 11",body:"Oracle",track:"App Dev",usd:null,inr:20650,cat:"college",offer:"College price: ₹7,000 + tax via Oracle partnership",tags:["college"]},
+  {id:6,name:"Oracle Certified Professional: Java SE 17",body:"Oracle",track:"App Dev",usd:null,inr:20650,cat:"college",offer:"College price: ₹7,000 + tax via Oracle partnership",tags:["college"]},
+  {id:14,name:"Certified Modern Web Development",body:"W3Schools",track:"Web Dev",usd:295,inr:null,cat:"none",offer:"Bundles 7 certs (CSS, HTML, JS, React, TS, SQL, Modern Web)",tags:[]},
+  {id:16,name:"Salesforce Certified Platform Developer I",body:"Salesforce",track:"Low Code",usd:200,inr:null,cat:"none",offer:"Prep module included with registration",tags:[]},
+  {id:17,name:"Platform App Builder",body:"Salesforce",track:"Low Code",usd:200,inr:null,cat:"none",offer:"Prep module included with registration",tags:[]},
+  {id:19,name:"ServiceNow Certified Application Developer",body:"ServiceNow",track:"Low Code",usd:300,inr:null,cat:"free",offer:"FREE — via ServiceNow university partnership. Aligns with 21IPE339P elective",tags:["free","college"]},
+  {id:20,name:"Certified Pega System Architect",body:"Pega",track:"Low Code",usd:175,inr:null,cat:"none",offer:"Must complete prerequisite first",tags:[]},
+  {id:21,name:"MuleSoft Certified Developer – Level 1",body:"MuleSoft",track:"Low Code",usd:400,inr:null,cat:"none",offer:"Prep module included with registration",tags:[]},
+  {id:23,name:"Salesforce Certified Agentforce Specialist",body:"Salesforce",track:"Low Code",usd:200,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:24,name:"UiPath Automation Developer Associate",body:"UiPath",track:"RPA",usd:150,inr:null,cat:"none",offer:"Free prep after registration",tags:[]},
+  {id:25,name:"Blue Prism Certified Associate Developer",body:"Blue Prism",track:"RPA",usd:140,inr:null,cat:"free",offer:"FREE via AICTE Blue Prism Internship voucher (must complete program first)",tags:["free"]},
+  {id:26,name:"Blue Prism Certified Developer",body:"Blue Prism",track:"RPA",usd:150,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:27,name:"Oracle Database SQL Specialist (1Z0-914)",body:"Oracle",track:"Database",usd:null,inr:20650,cat:"college",offer:"College price: ₹7,000 + tax via Oracle partnership",tags:["college"]},
+  {id:28,name:"Oracle MySQL 8.0 Database Developer",body:"Oracle",track:"Database",usd:null,inr:20650,cat:"college",offer:"College price: ₹7,000 + tax via Oracle partnership",tags:["college"]},
+  {id:29,name:"MongoDB Associate Developer",body:"MongoDB",track:"Database",usd:150,inr:null,cat:"discount",offer:"50% off (₹7,028) after completing learning path",tags:["discount"]},
+  {id:32,name:"Google Cloud Certified: ML Engineer",body:"Google",track:"AI/ML",usd:200,inr:null,cat:"none",offer:"Free prep course available",tags:[]},
+  {id:34,name:"Oracle Cloud Infra 2025 GenAI Professional",body:"Oracle",track:"AI/ML",usd:null,inr:20650,cat:"college",offer:"College price: ₹7,000 + tax via Oracle partnership",tags:["college"]},
+  {id:35,name:"Oracle Cloud Infra 2025 Data Science Pro",body:"Oracle",track:"AI/ML",usd:null,inr:20650,cat:"college",offer:"College price: ₹7,000 + tax via Oracle partnership",tags:["college"]},
+  {id:36,name:"Oracle AI Autonomous Database 2025 Pro",body:"Oracle",track:"AI/ML",usd:null,inr:20650,cat:"college",offer:"College price: ₹7,000 + tax via Oracle partnership",tags:["college"]},
+  {id:38,name:"AWS Certified Machine Learning – Specialty",body:"Amazon",track:"AI/ML",usd:300,inr:null,cat:"college",offer:"College price: ₹4,685 (50 USD off) via Amazon partnership",tags:["college"]},
+  {id:39,name:"NVIDIA Certified Associate: GenAI LLMs",body:"NVIDIA",track:"AI/ML",usd:135,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:41,name:"Red Hat Certified Specialist in Containers",body:"Red Hat",track:"Cloud",usd:null,inr:23600,cat:"college",offer:"College price: ₹11,800 via Red Hat partnership. Aligns with 21CSE216P elective",tags:["college"]},
+  {id:42,name:"GitHub Copilot",body:"GitHub",track:"Software Eng",usd:null,inr:3691,cat:"none",offer:"No discount listed",tags:[]},
+  {id:43,name:"Azure Data Scientist Associate (DP-100)",body:"Microsoft",track:"AI/ML",usd:null,inr:4865,cat:"none",offer:"No discount listed",tags:[]},
+  {id:45,name:"AWS Certified ML Engineer – Associate",body:"Amazon",track:"AI/ML",usd:150,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:47,name:"A4Q Certified Selenium 4 Tester Foundation",body:"ISQI",track:"Software Eng",usd:130,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:48,name:"A4Q Foundation Level Tester for Appium",body:"ISQI",track:"Software Eng",usd:130,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:50,name:"Professional Scrum Master I",body:"Scrum.org",track:"Software Eng",usd:200,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:51,name:"Atlassian Certified: ITSM with Jira",body:"Atlassian",track:"Software Eng",usd:100,inr:null,cat:"none",offer:"Free prep without registering exam",tags:[]},
+  {id:54,name:"Docker Certified Associate",body:"Mirantis",track:"Cloud",usd:195,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:56,name:"GitHub Actions",body:"GitHub",track:"Cloud",usd:99,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:58,name:"AWS Certified Developer – Associate",body:"Amazon",track:"Cloud",usd:150,inr:null,cat:"college",offer:"College price: ₹9,278 (75 USD off) via Amazon partnership",tags:["college"]},
+  {id:59,name:"AWS Certified Solutions Architect – Associate",body:"Amazon",track:"Cloud",usd:150,inr:null,cat:"college",offer:"College price: ₹7,028 (75 USD off) via Amazon partnership. Faculty: Dr. Poornima / Dr. Senthil Kumar",tags:["college"]},
+  {id:61,name:"Google Cloud Certified: Cloud Developer",body:"Google",track:"Cloud",usd:200,inr:null,cat:"none",offer:"Free prep course available",tags:[]},
+  {id:62,name:"Google Cloud Digital Leader",body:"Google",track:"Cloud",usd:99,inr:null,cat:"none",offer:"Free prep course available",tags:[]},
+  {id:64,name:"Microsoft Certified: Azure Developer Associate",body:"Microsoft",track:"Cloud",usd:165,inr:null,cat:"none",offer:"Free prep course available",tags:[]},
+  {id:65,name:"Red Hat Certified Engineer (DevOps)",body:"Red Hat",track:"Cloud",usd:null,inr:23600,cat:"college",offer:"College price: ₹16,800 via Red Hat partnership. No prerequisites",tags:["college"]},
+  {id:66,name:"Oracle APEX Cloud Developer Professional",body:"Oracle",track:"Cloud",usd:null,inr:20650,cat:"college",offer:"College price: ₹7,000 + tax via Oracle partnership",tags:["college"]},
+  {id:68,name:"Certified Kubernetes App Developer (CKAD)",body:"CNCF",track:"Cloud",usd:395,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:70,name:"AWS Certified CloudOps Engineer – Associate",body:"Amazon",track:"Cloud",usd:150,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:72,name:"CCNA",body:"Cisco",track:"Networking",usd:300,inr:null,cat:"college",offer:"College price: ₹14,055 (50% off voucher for 75%+ scorers) via Cisco partnership",tags:["college","discount"]},
+  {id:73,name:"EC-Council Certified Network Defender v2",body:"EC-Council",track:"Networking",usd:null,inr:44136,cat:"none",offer:"5-day training included",tags:[]},
+  {id:74,name:"JNCIA-JUNOS (Juniper Networks Certified Associate)",body:"Juniper",track:"Networking",usd:200,inr:null,cat:"discount",offer:"Voucher via AICTE Juniper Internship program (50 USD off = ₹13,685 after discount)",tags:["discount"]},
+  {id:75,name:"Red Hat Certified System Administrator (RHCSA)",body:"Red Hat",track:"Networking",usd:null,inr:23600,cat:"college",offer:"College price: ₹11,800 via Red Hat. Aligns with 21CSE399J elective",tags:["college"]},
+  {id:76,name:"Nutanix Certified Associate 6",body:"Nutanix",track:"Cloud",usd:99,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:78,name:"Certified Ethical Hacker (CEH V12)",body:"EC-Council",track:"Cyber Security",usd:null,inr:40000,cat:"college",offer:"College price: ~₹14,000 via EC-Council. 5-day training included",tags:["college"]},
+  {id:79,name:"Cisco Certified CyberOps Associate",body:"Cisco",track:"Cyber Security",usd:300,inr:null,cat:"none",offer:"Free prep after registration",tags:[]},
+  {id:82,name:"Certified SOC Analyst (CSA)",body:"EC-Council",track:"Cyber Security",usd:null,inr:38000,cat:"none",offer:"Free prep after registration",tags:[]},
+  {id:83,name:"Certified Cloud Security Engineer (CCSE)",body:"EC-Council",track:"Cyber Security",usd:100,inr:null,cat:"none",offer:"Free prep after registration",tags:[]},
+  {id:84,name:"Check Point Security Administrator",body:"Check Point",track:"Cyber Security",usd:250,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:86,name:"CompTIA Security+ (SY0-701)",body:"CompTIA",track:"Cyber Security",usd:404,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:88,name:"Certified IoT Expert",body:"Global Tech Council",track:"IoT",usd:null,inr:11499,cat:"none",offer:"Free prep after registration",tags:[]},
+  {id:89,name:"Arcitura Certified IoT Architect",body:"Arcitura",track:"IoT",usd:249,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:90,name:"CertNexus Certified IoT Practitioner",body:"CertNexus",track:"IoT",usd:350,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:93,name:"Tableau Desktop Specialist",body:"Salesforce",track:"Data Analytics",usd:100,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:94,name:"CompTIA Data+",body:"CompTIA",track:"Data Analytics",usd:253,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:95,name:"Associate Big Data Analyst (ABDA)",body:"DASCA",track:"Data Analytics",usd:750,inr:null,cat:"discount",offer:"Discounted: ₹37,002 (395 USD) after DASCA institutional offer",tags:["discount"]},
+  {id:96,name:"Associate Data Practitioner",body:"Google",track:"Data Analytics",usd:125,inr:null,cat:"none",offer:"Free prep course available",tags:[]},
+  {id:97,name:"Talend Big Data Certified Developer",body:"Talend",track:"Data Engineering",usd:175,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:98,name:"AWS Certified Data Engineer – Associate",body:"Amazon",track:"Data Engineering",usd:150,inr:null,cat:"college",offer:"College price: ₹9,278 (75 USD off) via Amazon partnership",tags:["college"]},
+  {id:99,name:"Microsoft Certified: Azure Data Engineer Associate",body:"Microsoft",track:"Data Engineering",usd:null,inr:4800,cat:"none",offer:"Free prep available",tags:[]},
+  {id:100,name:"Google Cloud Certified: Data Engineer",body:"Google",track:"Data Engineering",usd:200,inr:null,cat:"none",offer:"Free prep course available",tags:[]},
+  {id:101,name:"Associate Big Data Engineer (ABDE)",body:"DASCA",track:"Data Engineering",usd:750,inr:null,cat:"discount",offer:"Discounted: ₹37,002 (395 USD) via DASCA institutional offer",tags:["discount"]},
+  {id:102,name:"Unity Certified Associate Game Developer",body:"Unity",track:"Game Dev",usd:259,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:104,name:"Certified Blockchain Expert",body:"Blockchain Council",track:"Blockchain",usd:null,inr:14999,cat:"none",offer:"Free prep course available",tags:[]},
+  {id:105,name:"Entry Certificate in Business Analysis (ECBA)",body:"IIBA",track:"Business Analysis",usd:350,inr:null,cat:"none",offer:"No discount listed",tags:[]},
+  {id:106,name:"Microsoft Dynamics 365 Finance Functional Consultant",body:"Microsoft",track:"FinTech",usd:165,inr:null,cat:"none",offer:"Free prep course available",tags:[]},
+  {id:107,name:"Microsoft Dynamics 365 Finance & Ops Developer",body:"Microsoft",track:"FinTech",usd:165,inr:null,cat:"none",offer:"Free prep course available",tags:[]},
+  {id:49,name:"Certified Associate in Project Management (CAPM)",body:"PMI",track:"Software Eng",usd:null,inr:17220,cat:"none",offer:"No discount listed",tags:[]},
+];
+
+function getFullINR(d){
+  if(d.inr) return d.inr;
+  return Math.round(d.usd * R);
+}
+function getOfferINR(d){
+  if(d.tags.includes("free")) return 0;
+  if(d.cat==="college"){
+    if(d.body==="Oracle") return 7000;
+    if(d.body==="Amazon"&&d.usd===300) return Math.round(250*R);
+    if(d.body==="Amazon"&&d.usd===150) return Math.round(75*R);
+    if(d.body==="Red Hat"&&d.inr===23600) return d.id===65?16800:11800;
+    if(d.body==="Cisco") return Math.round(150*R);
+    if(d.id===78) return 14000;
+    return null;
+  }
+  if(d.tags.includes("discount")){
+    if(d.id===29) return Math.round(75*R);
+    if(d.id===74) return Math.round(150*R);
+    if(d.id===95||d.id===101) return Math.round(395*R);
+    return null;
+  }
+  return null;
+}
+
+function renderBadges(d){
+  let b="";
+  if(d.tags.includes("free")) b+=`<span class="badge badge-free">Free</span>`;
+  if(d.tags.includes("college")) b+=`<span class="badge badge-college">College offer</span>`;
+  if(d.tags.includes("discount")&&!d.tags.includes("free")) b+=`<span class="badge badge-discount">Discount avail.</span>`;
+  return b;
+}
+
+let currentFilter="all";
+function filter(type, btn){
+  currentFilter=type;
+  document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  renderTable();
+}
+
+function renderTable(){
+  const rows = document.querySelectorAll("#tbody tr");
+  let vis=0;
+  rows.forEach(r=>{
+    const tags = r.dataset.tags.split(",");
+    const price = parseInt(r.dataset.price);
+    let show=false;
+    if(currentFilter==="all") show=true;
+    else if(currentFilter==="free") show=tags.includes("free");
+    else if(currentFilter==="college") show=tags.includes("college");
+    else if(currentFilter==="cheap") show=price<=10000;
+    r.classList.toggle("hidden",!show);
+    if(show) vis++;
+  });
+  document.getElementById("count").textContent=`Showing ${vis} certifications`;
+}
+
+const tbody=document.getElementById("tbody");
+data.sort((a,b)=>getFullINR(a)-getFullINR(b));
+data.forEach(d=>{
+  const full=getFullINR(d);
+  const offer=getOfferINR(d);
+  const effectivePrice = offer!==null ? offer : full;
+  const tr=document.createElement("tr");
+  tr.dataset.tags=d.tags.length?d.tags.join(","):"none";
+  tr.dataset.price=effectivePrice;
+  const offerCell = offer===0
+    ? `<span style="color:var(--badge-free-text);font-weight:600">₹0 — FREE</span><br><span style="font-size:0.75rem;color:var(--text-secondary)">${d.offer}</span>`
+    : offer!==null
+      ? `<span style="color:var(--badge-discount-text);font-weight:600">₹${offer.toLocaleString("en-IN")}</span> <span style="font-size:0.75rem;color:var(--text-secondary);text-decoration:line-through">(was ₹${full.toLocaleString("en-IN")})</span><br><span style="font-size:0.75rem;color:var(--text-secondary)">${d.offer}</span>`
+      : `<span style="color:var(--text-primary);font-size:0.875rem;font-weight:500">₹${full.toLocaleString("en-IN")}</span><br><span style="font-size:0.75rem;color:var(--text-secondary)">${d.offer}</span>`;
+  tr.innerHTML=`<td style="color:var(--text-secondary);font-size:0.875rem">${d.id}</td>
+    <td class="name">${d.name}<br>${renderBadges(d)}</td>
+    <td class="body">${d.body}</td>
+    <td style="font-size:0.875rem;color:var(--text-secondary)">${d.track}</td>
+    <td class="price">₹${full.toLocaleString("en-IN")}</td>
+    <td class="offer">${offerCell}</td>`;
+  tbody.appendChild(tr);
+});
+renderTable();
+</script>
+</body>
+</html>
